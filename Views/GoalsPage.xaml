@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TaskFlowPro.Views.GoalsPage"
+    Title="Goals"
+    BackgroundColor="#F3F6FB">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20"
+                                 Spacing="18">
+
+                <!-- Header -->
+                <Border BackgroundColor="#172554"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="24">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label Text="ACADEMIC GOALS"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#93C5FD"/>
+
+                        <Label Text="Your Goals"
+                               FontSize="30"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+
+                        <Label Text="Set targets and track your achievements."
+                               TextColor="#CBD5E1"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Statistics -->
+                <Grid ColumnDefinitions="*,*,*"
+                      ColumnSpacing="10">
+
+                    <Border BackgroundColor="White"
+                            Stroke="#E2E8F0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="5">
+                            <Label x:Name="TotalGoalsLabel"
+                                   Text="0"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="#2563EB"/>
+
+                            <Label Text="Total Goals"
+                                   FontSize="12"
+                                   TextColor="#64748B"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            BackgroundColor="White"
+                            Stroke="#E2E8F0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="5">
+                            <Label x:Name="ActiveGoalsLabel"
+                                   Text="0"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="#D97706"/>
+
+                            <Label Text="In Progress"
+                                   FontSize="12"
+                                   TextColor="#64748B"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            BackgroundColor="White"
+                            Stroke="#E2E8F0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="5">
+                            <Label x:Name="CompletedGoalsLabel"
+                                   Text="0"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="#16A34A"/>
+
+                            <Label Text="Completed"
+                                   FontSize="12"
+                                   TextColor="#64748B"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Goal Editor -->
+                <Border BackgroundColor="White"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="20">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label x:Name="EditorHeading"
+                               Text="Create Academic Goal"
+                               FontSize="21"
+                               FontAttributes="Bold"
+                               TextColor="#172554"/>
+
+                        <Label Text="Goal Title"
+                               TextColor="#334155"/>
+
+                        <Entry x:Name="GoalTitleEntry"
+                               Placeholder="e.g. Complete 20 study sessions"
+                               MaxLength="150"/>
+
+                        <Label Text="Target Value"
+                               TextColor="#334155"/>
+
+                        <Entry x:Name="TargetEntry"
+                               Placeholder="e.g. 20"
+                               Keyboard="Numeric"/>
+
+                        <Label Text="Current Progress"
+                               TextColor="#334155"/>
+
+                        <Entry x:Name="CurrentEntry"
+                               Placeholder="e.g. 5"
+                               Keyboard="Numeric"
+                               Text="0"/>
+
+                        <Label Text="Deadline"
+                               TextColor="#334155"/>
+
+                        <DatePicker x:Name="DeadlinePicker"
+                                    Format="MMMM dd, yyyy"/>
+
+                        <Grid ColumnDefinitions="*,*"
+                              ColumnSpacing="10">
+
+                            <Button x:Name="SaveGoalButton"
+                                    Text="Save Goal"
+                                    Clicked="SaveGoal_Clicked"
+                                    BackgroundColor="#2563EB"
+                                    TextColor="White"
+                                    CornerRadius="12"/>
+
+                            <Button Grid.Column="1"
+                                    Text="Clear Form"
+                                    Clicked="ClearForm_Clicked"
+                                    BackgroundColor="#E2E8F0"
+                                    TextColor="#172554"
+                                    CornerRadius="12"/>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Goal List -->
+                <Label Text="Your Academic Goals"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#172554"/>
+
+                <VerticalStackLayout x:Name="GoalsContainer"
+                                     Spacing="12"/>
+
+                <Label x:Name="EmptyGoalsLabel"
+                       Text="No goals yet. Create your first academic goal above."
+                       TextColor="#64748B"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,15,0,20"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom summary -->
+        <Border Grid.Row="1"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                Padding="14">
+
+            <Label x:Name="BottomSummaryLabel"
+                   Text="Start by creating your first goal."
+                   HorizontalTextAlignment="Center"
+                   TextColor="#475569"/>
+        </Border>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TaskFlowPro.AppShell"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="#172554"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
+    Shell.TabBarBackgroundColor="#172554"
+    Shell.TabBarForegroundColor="White"
+    Shell.TabBarUnselectedColor="#94A3B8">
+
+</Shell>

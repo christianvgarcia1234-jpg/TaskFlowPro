@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TaskFlowPro.Views.TaskEditorPage"
+    Title="Task Editor"
+    BackgroundColor="#F3F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14">
+
+            <Label Text="Create Assignment"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#172554"/>
+
+            <Label Text="Task Title"/>
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Enter assignment title"/>
+
+            <Label Text="Description"/>
+            <Editor x:Name="DescriptionEditor"
+                    Placeholder="Assignment details"
+                    HeightRequest="100"/>
+
+            <Label Text="Due Date"/>
+            <DatePicker x:Name="DueDatePicker"/>
+
+            <Label Text="Priority"/>
+            <Picker x:Name="PriorityPicker"
+                    Title="Select Priority">
+                <Picker.Items>
+                    <x:String>Low</x:String>
+                    <x:String>Medium</x:String>
+                    <x:String>High</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Course"/>
+            <Picker x:Name="CoursePicker"
+                    Title="Select Course"
+                    ItemDisplayBinding="{Binding CourseName}"/>
+
+            <Button Text="Save Task"
+                    Clicked="SaveTask_Clicked"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="12"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TaskFlowPro.Views.TasksPage"
+    Title="Assignments"
+    BackgroundColor="#F3F6FB">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="24,24,24,12"
+                                 Spacing="16">
+
+                <Border
+                    BackgroundColor="#172554"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="24">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="MY ASSIGNMENTS"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            TextColor="#93C5FD"/>
+
+                        <Label
+                            Text="Stay on Track"
+                            FontSize="29"
+                            FontAttributes="Bold"
+                            TextColor="White"/>
+
+                        <Label
+                            Text="Organize, prioritize, and complete your coursework."
+                            FontSize="14"
+                            TextColor="#CBD5E1"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*,*"
+                      ColumnSpacing="10">
+
+                    <Border BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Total"
+                                   FontSize="12"
+                                   TextColor="#64748B"/>
+                            <Label x:Name="TotalCountLabel"
+                                   Text="0"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#2563EB"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Pending"
+                                   FontSize="12"
+                                   TextColor="#64748B"/>
+                            <Label x:Name="PendingCountLabel"
+                                   Text="0"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#D97706"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Done"
+                                   FontSize="12"
+                                   TextColor="#64748B"/>
+                            <Label x:Name="CompletedCountLabel"
+                                   Text="0"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#0F766E"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <SearchBar
+                    x:Name="TaskSearchBar"
+                    Placeholder="Search assignments..."
+                    TextChanged="Search_TextChanged"
+                    BackgroundColor="White"/>
+
+                <Picker
+                    x:Name="StatusFilterPicker"
+                    Title="Filter assignments"
+                    SelectedIndexChanged="Filter_Changed"
+                    BackgroundColor="White">
+                    <Picker.Items>
+                        <x:String>All Assignments</x:String>
+                        <x:String>Pending</x:String>
+                        <x:String>Completed</x:String>
+                        <x:String>High Priority</x:String>
+                    </Picker.Items>
+                </Picker>
+
+                <Button
+                    Text="+ New Assignment"
+                    Clicked="NewTask_Clicked"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="48"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <CollectionView
+            x:Name="TasksCollection"
+            Grid.Row="1"
+            Margin="24,0,24,12"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="20"
+                                     Spacing="8">
+                    <Label
+                        Text="No assignments found"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="#172554"/>
+                    <Label
+                        Text="Create an assignment or adjust your filters."
+                        HorizontalTextAlignment="Center"
+                        TextColor="#64748B"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16"
+                        Margin="0,0,0,12">
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="12">
+
+                                <VerticalStackLayout Spacing="4">
+                                    <Label
+                                        Text="{Binding Title}"
+                                        FontSize="18"
+                                        FontAttributes="Bold"
+                                        TextColor="#172554"
+                                        LineBreakMode="WordWrap"/>
+
+                                    <Label
+                                        Text="{Binding DueDate, StringFormat='Due: {0:MMM dd, yyyy}'}"
+                                        FontSize="13"
+                                        TextColor="#64748B"/>
+                                </VerticalStackLayout>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding Priority}"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    TextColor="#2563EB"/>
+                            </Grid>
+
+                            <Label
+                                Text="{Binding Description}"
+                                FontSize="13"
+                                TextColor="#64748B"
+                                MaxLines="3"/>
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="12">
+
+                                <HorizontalStackLayout Spacing="8"
+                                                       VerticalOptions="Center">
+
+                                    <CheckBox
+                                        IsChecked="{Binding IsCompleted, Mode=OneWay}"
+                                        CheckedChanged="TaskCompleted_Changed"
+                                        Color="#0F766E"/>
+
+                                    <Label
+                                        Text="Completed"
+                                        FontSize="13"
+                                        VerticalOptions="Center"
+                                        TextColor="#334155"/>
+                                </HorizontalStackLayout>
+
+                                <Button
+                                    Grid.Column="1"
+                                    Text="Delete"
+                                    Clicked="DeleteTask_Clicked"
+                                    BackgroundColor="#FEE2E2"
+                                    TextColor="#B91C1C"
+                                    CornerRadius="10"/>
+                            </Grid>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TaskFlowPro.Views.FocusPage"
+    Title="Focus"
+    BackgroundColor="#F3F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="18">
+
+            <!-- Header -->
+            <Border
+                BackgroundColor="#172554"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="24">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="FOCUS MODE"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#93C5FD"/>
+
+                    <Label
+                        Text="Deep Work"
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="Stay focused and build productive habits."
+                        TextColor="#CBD5E1"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Timer -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 20"
+                Padding="24">
+
+                <VerticalStackLayout
+                    Spacing="20"
+                    HorizontalOptions="Fill">
+
+                    <Label
+                        Text="STUDY SESSION"
+                        HorizontalTextAlignment="Center"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        TextColor="#64748B"/>
+
+                    <Label
+                        x:Name="TimerLabel"
+                        Text="25:00"
+                        FontSize="64"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="#172554"/>
+
+                    <Label
+                        x:Name="TimerStatusLabel"
+                        Text="Ready to focus"
+                        HorizontalTextAlignment="Center"
+                        TextColor="#64748B"
+                        FontSize="15"/>
+
+                    <ProgressBar
+                        x:Name="TimerProgress"
+                        Progress="0"
+                        ProgressColor="#2563EB"
+                        BackgroundColor="#E2E8F0"/>
+
+                    <!-- Duration -->
+                    <Label
+                        Text="Session Duration"
+                        FontAttributes="Bold"
+                        TextColor="#172554"/>
+
+                    <Picker
+                        x:Name="DurationPicker"
+                        Title="Choose duration"
+                        SelectedIndexChanged="Duration_Changed">
+
+                        <Picker.Items>
+                            <x:String>25 minutes</x:String>
+                            <x:String>45 minutes</x:String>
+                            <x:String>60 minutes</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                    <!-- Task Selection -->
+                    <Label
+                        Text="Study Assignment"
+                        FontAttributes="Bold"
+                        TextColor="#172554"/>
+
+                    <Picker
+                        x:Name="TaskPicker"
+                        Title="Select an assignment"
+                        ItemDisplayBinding="{Binding Title}"/>
+
+                    <!-- Controls -->
+                    <Grid
+                        ColumnDefinitions="*,*,*"
+                        ColumnSpacing="10">
+
+                        <Button
+                            x:Name="StartButton"
+                            Grid.Column="0"
+                            Text="Start"
+                            Clicked="Start_Clicked"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            CornerRadius="12"/>
+
+                        <Button
+                            x:Name="PauseButton"
+                            Grid.Column="1"
+                            Text="Pause"
+                            Clicked="Pause_Clicked"
+                            BackgroundColor="#334155"
+                            TextColor="White"
+                            CornerRadius="12"
+                            IsEnabled="False"/>
+
+                        <Button
+                            Grid.Column="2"
+                            Text="Reset"
+                            Clicked="Reset_Clicked"
+                            BackgroundColor="#E2E8F0"
+                            TextColor="#172554"
+                            CornerRadius="12"/>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Study Statistics -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Your Study Progress"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#172554"/>
+
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="12">
+
+                        <VerticalStackLayout>
+                            <Label
+                                x:Name="TotalSessionsLabel"
+                                Text="0"
+                                FontSize="30"
+                                FontAttributes="Bold"
+                                TextColor="#2563EB"/>
+
+                            <Label
+                                Text="Completed Sessions"
+                                TextColor="#64748B"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label
+                                x:Name="TotalMinutesLabel"
+                                Text="0 min"
+                                FontSize="30"
+                                FontAttributes="Bold"
+                                TextColor="#2563EB"/>
+
+                            <Label
+                                Text="Total Study Time"
+                                TextColor="#64748B"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

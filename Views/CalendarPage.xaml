@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TaskFlowPro.Views.CalendarPage"
+    Title="Calendar"
+    BackgroundColor="#F3F6FB">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="16">
+
+        <!-- Header -->
+        <Border BackgroundColor="#172554"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="22">
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="ACADEMIC CALENDAR"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#93C5FD"/>
+
+                <Label Text="Your Schedule"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+
+                <Label Text="Track assignments and deadlines."
+                       TextColor="#CBD5E1"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Calendar -->
+        <Border Grid.Row="1"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+            <VerticalStackLayout Spacing="14">
+
+                <Label Text="Select a Date"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#172554"/>
+
+                <DatePicker x:Name="CalendarDatePicker"
+                            Format="MMMM dd, yyyy"
+                            DateSelected="CalendarDate_Selected"/>
+
+                <Label x:Name="SelectedDateLabel"
+                       Text="Assignments for today"
+                       FontSize="15"
+                       TextColor="#64748B"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Summary -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="10">
+
+            <Label Text="Assignments Due"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="#172554"
+                   VerticalOptions="Center"/>
+
+            <Label x:Name="AssignmentCountLabel"
+                   Grid.Column="1"
+                   Text="0 assignments"
+                   TextColor="#2563EB"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Assignments -->
+        <CollectionView x:Name="CalendarTasksCollection"
+                        Grid.Row="3"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="20"
+                                     Spacing="10">
+
+                    <Label Text="No Assignments"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           TextColor="#172554"/>
+
+                    <Label Text="Nothing is scheduled for this date."
+                           HorizontalTextAlignment="Center"
+                           TextColor="#64748B"/>
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="White"
+                            Stroke="#E2E8F0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="18"
+                            Margin="0,0,0,12">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="{Binding Title}"
+                                   FontSize="19"
+                                   FontAttributes="Bold"
+                                   TextColor="#172554"/>
+
+                            <Label Text="{Binding Description}"
+                                   TextColor="#64748B"
+                                   MaxLines="3"/>
+
+                            <Label Text="{Binding Priority,
+                                StringFormat='Priority: {0}'}"
+                                   TextColor="#2563EB"/>
+
+                            <Label Text="{Binding IsCompleted,
+                                StringFormat='Completed: {0}'}"
+                                   TextColor="#0F766E"/>
+
+                            <Button Text="Edit Assignment"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="EditTask_Clicked"
+                                    BackgroundColor="#DBEAFE"
+                                    TextColor="#1D4ED8"
+                                    CornerRadius="10"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

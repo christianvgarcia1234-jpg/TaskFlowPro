@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TaskFlowPro.Views.DashboardPage"
+    Title="Dashboard"
+    BackgroundColor="#F3F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="20">
+
+            <!-- HEADER -->
+            <Border
+                BackgroundColor="#172554"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                Padding="25">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="TASKFLOW PRO"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="#93C5FD"/>
+
+                    <Label
+                        Text="Your Productivity Hub"
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="Stay organized. Reach your goals."
+                        FontSize="15"
+                        TextColor="#CBD5E1"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- TASK STATISTICS -->
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="14">
+
+                <Border
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="20">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Total Tasks"
+                            TextColor="#64748B"/>
+
+                        <Label
+                            x:Name="TotalTasksLabel"
+                            Text="0"
+                            FontSize="34"
+                            FontAttributes="Bold"
+                            TextColor="#2563EB"/>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="20">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Completed"
+                            TextColor="#64748B"/>
+
+                        <Label
+                            x:Name="CompletedTasksLabel"
+                            Text="0"
+                            FontSize="34"
+                            FontAttributes="Bold"
+                            TextColor="#0F766E"/>
+
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- LIVE WEATHER -->
+            <Border
+                BackgroundColor="#172554"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="22">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label
+                                Text="LIVE CAMPUS WEATHER"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                TextColor="#93C5FD"/>
+
+                            <Label
+                                x:Name="WeatherLocationLabel"
+                                Text="Hammond, Indiana"
+                                FontSize="15"
+                                TextColor="#CBD5E1"/>
+
+                        </VerticalStackLayout>
+
+                        <ActivityIndicator
+                            x:Name="WeatherLoadingIndicator"
+                            Grid.Column="1"
+                            Color="White"
+                            IsRunning="False"
+                            IsVisible="False"
+                            WidthRequest="28"
+                            HeightRequest="28"/>
+
+                    </Grid>
+
+                    <Label
+                        x:Name="WeatherTemperatureLabel"
+                        Text="--°F"
+                        FontSize="42"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        x:Name="WeatherConditionLabel"
+                        Text="Loading weather..."
+                        FontSize="18"
+                        TextColor="#DBEAFE"/>
+
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="12">
+
+                        <Label
+                            x:Name="WeatherFeelsLikeLabel"
+                            Text="Feels like: --"
+                            FontSize="13"
+                            TextColor="#CBD5E1"/>
+
+                        <Label
+                            x:Name="WeatherHumidityLabel"
+                            Grid.Column="1"
+                            Text="Humidity: --"
+                            FontSize="13"
+                            TextColor="#CBD5E1"/>
+
+                    </Grid>
+
+                    <Label
+                        x:Name="WeatherWindLabel"
+                        Text="Wind: --"
+                        FontSize="13"
+                        TextColor="#CBD5E1"/>
+
+                    <Label
+                        x:Name="WeatherAdviceLabel"
+                        Text="Weather-based study advice will appear here."
+                        FontSize="14"
+                        TextColor="White"
+                        LineBreakMode="WordWrap"/>
+
+                    <Button
+                        x:Name="RefreshWeatherButton"
+                        Text="Refresh Weather"
+                        Clicked="RefreshWeather_Clicked"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="45"/>
+
+                    <Label
+                        x:Name="WeatherUpdatedLabel"
+                        Text="Powered by Open-Meteo"
+                        FontSize="11"
+                        TextColor="#CBD5E1"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- QUICK ACTIONS -->
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12">
+
+                <Button
+                    Text="+ New Assignment"
+                    Clicked="NewTask_Clicked"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="52"/>
+
+                <Button
+                    Grid.Column="1"
+                    Text="Manage Courses"
+                    Clicked="Courses_Clicked"
+                    BackgroundColor="#0F766E"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="52"/>
+
+            </Grid>
+
+            <!-- UPCOMING ASSIGNMENTS -->
+            <Label
+                Text="Upcoming Assignments"
+                FontSize="23"
+                FontAttributes="Bold"
+                TextColor="#172554"/>
+
+            <CollectionView
+                x:Name="UpcomingTasks"
+                HeightRequest="350"
+                SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label
+                        Text="No upcoming assignments. Add your first task!"
+                        TextColor="#64748B"
+                        HorizontalTextAlignment="Center"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border
+                            BackgroundColor="White"
+                            Stroke="#E2E8F0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="16"
+                            Margin="0,0,0,10">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label
+                                    Text="{Binding Title}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="#172554"/>
+
+                                <Label
+                                    Text="{Binding DueDate,
+                                        StringFormat='Due: {0:MMM dd, yyyy}'}"
+                                    TextColor="#64748B"/>
+
+                                <Label
+                                    Text="{Binding Priority,
+                                        StringFormat='Priority: {0}'}"
+                                    TextColor="#2563EB"/>
+
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

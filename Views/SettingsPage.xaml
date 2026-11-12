@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TaskFlowPro.Views.SettingsPage"
+    Title="Settings"
+    BackgroundColor="#F3F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="18">
+
+            <!-- HEADER -->
+            <Border
+                BackgroundColor="#172554"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="24">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="TASKFLOW PRO"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#93C5FD"/>
+
+                    <Label
+                        Text="Settings"
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="Customize your productivity experience."
+                        TextColor="#CBD5E1"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- STUDY PREFERENCES -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label
+                        Text="Study Preferences"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#172554"/>
+
+                    <Label
+                        Text="Default Focus Duration"
+                        FontSize="14"
+                        TextColor="#334155"/>
+
+                    <Picker
+                        x:Name="FocusDurationPicker"
+                        Title="Select duration">
+                        <Picker.Items>
+                            <x:String>25 minutes</x:String>
+                            <x:String>45 minutes</x:String>
+                            <x:String>60 minutes</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Label
+                        Text="Daily Study Goal (minutes)"
+                        FontSize="14"
+                        TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="DailyGoalEntry"
+                        Placeholder="e.g. 120"
+                        Keyboard="Numeric"
+                        MaxLength="4"/>
+
+                    <Label
+                        Text="Your preferred study duration and daily target."
+                        FontSize="12"
+                        TextColor="#64748B"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- NOTIFICATIONS -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label
+                        Text="Notifications"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#172554"/>
+
+                    <Grid
+                        ColumnDefinitions="*,Auto"
+                        ColumnSpacing="12">
+
+                        <VerticalStackLayout Spacing="4">
+
+                            <Label
+                                Text="Deadline Reminders"
+                                FontAttributes="Bold"
+                                TextColor="#334155"/>
+
+                            <Label
+                                Text="Enable assignment reminder preferences."
+                                FontSize="12"
+                                TextColor="#64748B"/>
+
+                        </VerticalStackLayout>
+
+                        <Switch
+                            x:Name="ReminderSwitch"
+                            Grid.Column="1"
+                            OnColor="#2563EB"
+                            VerticalOptions="Center"/>
+
+                    </Grid>
+
+                    <Label
+                        Text="Remind Me Before Deadline"
+                        TextColor="#334155"/>
+
+                    <Picker
+                        x:Name="ReminderPicker"
+                        Title="Select reminder time">
+                        <Picker.Items>
+                            <x:String>On due date</x:String>
+                            <x:String>1 day before</x:String>
+                            <x:String>2 days before</x:String>
+                            <x:String>7 days before</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Label
+                        Text="Notification scheduling will be connected in the next phase."
+                        FontSize="12"
+                        TextColor="#64748B"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- APPEARANCE -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label
+                        Text="Appearance"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#172554"/>
+
+                    <Label
+                        Text="App Theme"
+                        TextColor="#334155"/>
+
+                    <Picker
+                        x:Name="ThemePicker"
+                        Title="Select theme">
+                        <Picker.Items>
+                            <x:String>Light</x:String>
+                            <x:String>Dark</x:String>
+                            <x:String>System Default</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Label
+                        Text="Theme selection is saved. The existing pages currently use fixed light colors."
+                        FontSize="12"
+                        TextColor="#64748B"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- DATA AND PRIVACY -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Data &amp; Privacy"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#172554"/>
+
+                    <Label
+                        Text="Your tasks, courses, goals, and study sessions are stored locally using SQLite."
+                        TextColor="#475569"
+                        LineBreakMode="WordWrap"/>
+
+                    <Button
+                        Text="View Data Summary"
+                        Clicked="DataSummary_Clicked"
+                        BackgroundColor="#DBEAFE"
+                        TextColor="#1D4ED8"
+                        CornerRadius="12"/>
+
+                    <Label
+                        Text="This page does not delete your academic data."
+                        FontSize="12"
+                        TextColor="#64748B"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ABOUT -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="About TaskFlow Pro"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#172554"/>
+
+                    <Label
+                        Text="TaskFlow Pro"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#2563EB"/>
+
+                    <Label
+                        Text="Student Productivity &amp; Academic Management"
+                        TextColor="#475569"/>
+
+                    <Label
+                        Text="Built with .NET MAUI, C#, XAML, and SQLite."
+                        TextColor="#64748B"/>
+
+                    <Label
+                        x:Name="VersionLabel"
+                        Text="Version"
+                        FontSize="13"
+                        TextColor="#64748B"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ACTIONS -->
+            <Button
+                x:Name="SaveSettingsButton"
+                Text="Save Settings"
+                Clicked="SaveSettings_Clicked"
+                BackgroundColor="#2563EB"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="52"/>
+
+            <Button
+                Text="Restore Default Settings"
+                Clicked="RestoreDefaults_Clicked"
+                BackgroundColor="#E2E8F0"
+                TextColor="#172554"
+                CornerRadius="12"
+                HeightRequest="48"/>
+
+            <Label
+                x:Name="SettingsStatusLabel"
+                Text=""
+                TextColor="#16A34A"
+                HorizontalTextAlignment="Center"
+                FontSize="13"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

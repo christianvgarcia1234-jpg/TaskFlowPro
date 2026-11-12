@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TaskFlowPro.Views.CoursesPage"
+    Title="Manage Courses"
+    BackgroundColor="#F3F6FB">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="16">
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                BackgroundColor="#172554"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="22">
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="COURSE MANAGER"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#93C5FD"/>
+
+                <Label Text="My Courses"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+
+                <Label Text="Organize your classes and assignments."
+                       FontSize="14"
+                       TextColor="#CBD5E1"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Course Entry Form -->
+        <Border Grid.Row="1"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+            <VerticalStackLayout Spacing="12">
+
+                <Label Text="Add New Course"
+                       FontSize="21"
+                       FontAttributes="Bold"
+                       TextColor="#172554"/>
+
+                <Label Text="Course Name"
+                       TextColor="#475569"/>
+
+                <Entry x:Name="CourseNameEntry"
+                       Placeholder="Mobile Application Development"
+                       MaxLength="100"/>
+
+                <Label Text="Course Code"
+                       TextColor="#475569"/>
+
+                <Entry x:Name="CourseCodeEntry"
+                       Placeholder="ITS 440"
+                       MaxLength="20"/>
+
+                <Button x:Name="SaveCourseButton"
+                        Text="+ Save Course"
+                        Clicked="SaveCourse_Clicked"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="50"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Saved Courses -->
+        <Grid Grid.Row="2"
+              RowDefinitions="Auto,*"
+              RowSpacing="12">
+
+            <Grid ColumnDefinitions="*,Auto">
+
+                <Label Text="Saved Courses"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#172554"/>
+
+                <Label x:Name="CourseCountLabel"
+                       Grid.Column="1"
+                       Text="0 courses"
+                       TextColor="#64748B"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <CollectionView x:Name="CoursesCollection"
+                            Grid.Row="1"
+                            SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="20"
+                                         Spacing="8">
+                        <Label Text="No Courses Yet"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"
+                               TextColor="#172554"/>
+
+                        <Label Text="Create your first course using the form above."
+                               HorizontalTextAlignment="Center"
+                               TextColor="#64748B"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                                Stroke="#E2E8F0"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="16"
+                                Margin="0,0,0,10">
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <Label Text="{Binding CourseName}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="#172554"/>
+
+                                <Label Text="{Binding CourseCode}"
+                                       FontSize="14"
+                                       TextColor="#64748B"/>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>
